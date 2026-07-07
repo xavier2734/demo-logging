@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <!-- Console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} %-5level %logger - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Fichier -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <!-- determiner le nom du fichier à creer -->
+        <file>app.log</file>
+        <!-- si la valeur est true , les nouvelles données s'ecrivent en-desous des anciennes -->
+        <!-- si la valeur est false , le fichier est ecraser -->
+        <append>true</append>
+        <encoder>
+            <pattern>%-4relative [%thread] %-5level %logger{35} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+
+    <!-- Logger du service -->
+    <logger name="fr.diginamic.service" level="DEBUG" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Logger du package -->
+
+
+    <!-- Root , logger racine -->
+    <!-- Logger racine qui reçoit des messages et les redirigent vers
+         un media de sortie (appender) si le niveau de utilisé dépasse le level
+         indiqué -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>
